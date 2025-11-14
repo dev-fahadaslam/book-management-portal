@@ -1,39 +1,58 @@
-# book-management-portal
+# 📚 Book Management Portal
 
-Full-stack Book Management Portal built with Next.js, NestJS, Prisma, and SQLite. Features authentication, role-based access, book CRUD operations, feedback system, API docs, and testing.
+A modern, full-stack Book Management Portal built with Next.js, NestJS, Prisma, and SQLite. This application provides a comprehensive solution for managing books, user authentication, role-based access control, and a robust feedback system with API documentation and comprehensive testing.
 
-## Features
+## 📑 Table of Contents
 
-### Authentication & Authorization
+- [Features](#-features)
+- [Tech Stack](#️-tech-stack)
+- [Project Structure](#project-structure)
+- [Getting Started](#-getting-started)
+- [Testing](#-testing)
+- [API Documentation](#-api-documentation)
+- [Database Schema](#️-database-schema)
+- [Design Decisions](#️-design-decisions)
+- [Default Credentials](#-default-credentials)
+- [Environment Variables](#️-environment-variables)
+- [Deployment](#-deployment)
+- [License](#license)
+
+## ✨ Features
+
+### 🔐 Authentication & Authorization
 
 - JWT-based authentication with secure token storage
 - Role-based access control (Admin & User roles)
 - Protected routes on both frontend and backend
 - Automatic token refresh handling
+- Secure password hashing with bcrypt
 
-### Book Management
+### 📖 Book Management
 
 - **Admin**: Full CRUD operations (Create, Read, Update, Delete)
 - **All Users**: Browse books with pagination and filtering
-- Search by title, author, or ISBN
+- Advanced search by title, author, or ISBN
 - Detailed book information with publication dates
 - Responsive card-based UI with consistent sizing
+- Real-time book availability tracking
 
-### Feedback System
+### 💬 Feedback System
 
 - **Users**: Submit ratings (1-5 stars) and reviews on books
 - **Admins**: Moderate feedback (approve/reject)
 - View aggregated ratings and review counts
 - Filter feedback by status (All, Pending, Approved)
+- User-friendly review submission interface
 
-### Admin Dashboard
+### 👨‍💼 Admin Dashboard
 
-- Moderate user reviews
-- Manage book collection
-- View feedback statistics
-- User-friendly interface with tabs and filters
+- Moderate user reviews and feedback
+- Manage complete book collection
+- View comprehensive feedback statistics
+- User management and role assignment
+- Intuitive interface with tabs and filters
 
-## Tech Stack
+## 🛠️ Tech Stack
 
 ### Backend
 
@@ -43,6 +62,7 @@ Full-stack Book Management Portal built with Next.js, NestJS, Prisma, and SQLite
 - **Validation**: class-validator, class-transformer
 - **API Documentation**: Swagger/OpenAPI
 - **Testing**: Jest (unit + integration tests)
+- **Security**: bcrypt for password hashing
 
 ### Frontend
 
@@ -53,12 +73,14 @@ Full-stack Book Management Portal built with Next.js, NestJS, Prisma, and SQLite
 - **Form Handling**: React Hook Form + Zod
 - **HTTP Client**: Axios with interceptors
 - **Styling**: MUI's sx prop, responsive design
+- **Type Safety**: Full TypeScript coverage
 
 ### DevOps
 
 - **Containerization**: Docker & Docker Compose
 - **CI/CD**: GitHub Actions
 - **Version Control**: Git
+- **Database Migrations**: Prisma Migrate
 
 ## Project Structure
 
@@ -141,13 +163,14 @@ book-management-portal/
 └── README.md                    # This file
 ```
 
-## Getting Started
+## 🚀 Getting Started
 
 ### Prerequisites
 
 - **Node.js** 18 or higher
 - **npm** or **yarn**
 - **Docker** & **Docker Compose** (for containerized setup)
+- **Git** (for cloning the repository)
 
 ### Option 1: Docker Setup (Recommended)
 
@@ -248,7 +271,7 @@ book-management-portal/
 
    Frontend will be available at http://localhost:3000
 
-## Testing
+## 🧪 Testing
 
 ### Backend Tests
 
@@ -257,12 +280,19 @@ cd backend
 
 # Run all tests (unit + integration)
 npm run test
+
+# Run tests in watch mode
+npm run test:watch
+
+# Run tests with coverage
+npm run test:cov
 ```
 
 ### Test Structure
 
 - **Unit Tests**: Test services and controllers in isolation with mocked dependencies
 - **Integration Tests**: Test component interactions with real database
+- **Test Coverage**: Comprehensive coverage for all modules
 
 Example test files:
 
@@ -271,11 +301,11 @@ Example test files:
 
 ## 📖 API Documentation
 
-The backend API is fully documented using Swagger/OpenAPI.
+The backend API is fully documented using Swagger/OpenAPI. All endpoints include request/response schemas, authentication requirements, and example payloads.
 
 **Access Swagger UI**: http://localhost:3001/api
 
-### Key Endpoints
+### 🔑 Key Endpoints
 
 #### Authentication
 
@@ -304,86 +334,109 @@ The backend API is fully documented using Swagger/OpenAPI.
 - `GET /users` - List users (Admin only)
 - `PATCH /users/:id/role` - Update user role (Admin only)
 
-## Database Schema
+## 🗄️ Database Schema
+
+The application uses SQLite with Prisma ORM for database management. The schema includes the following models:
 
 ### Models
 
 **User**
 
-- id, name, email, password (hashed)
-- roleId (foreign key to Role)
-- createdAt, updatedAt
+- `id` - Unique identifier
+- `name` - User's full name
+- `email` - Unique email address
+- `password` - Hashed password (bcrypt)
+- `roleId` - Foreign key to Role table
+- `createdAt`, `updatedAt` - Timestamps
 
 **Role**
 
-- id, name (USER, ADMIN)
+- `id` - Unique identifier
+- `name` - Role name (USER, ADMIN)
 
 **Book**
 
-- id, title, author, isbn, description
-- publishedAt, createdAt, updatedAt
+- `id` - Unique identifier
+- `title` - Book title
+- `author` - Author name
+- `isbn` - International Standard Book Number
+- `description` - Book description
+- `publishedAt` - Publication date
+- `createdAt`, `updatedAt` - Timestamps
 
 **Feedback**
 
-- id, rating (1-5), comment
-- userId, bookId (foreign keys)
-- isApproved, createdAt, updatedAt
+- `id` - Unique identifier
+- `rating` - Rating from 1 to 5 stars
+- `comment` - Review comment text
+- `userId` - Foreign key to User table
+- `bookId` - Foreign key to Book table
+- `isApproved` - Approval status (boolean)
+- `createdAt`, `updatedAt` - Timestamps
 
-## Design Decisions
+## 🏗️ Design Decisions
 
 ### Architecture
 
-**Modular Design**: Backend follows NestJS module pattern for clear separation of concerns.
+**Modular Design**: Backend follows NestJS module pattern for clear separation of concerns and maintainability.
 
-**JWT Authentication**: Stateless authentication with role-based guards for scalability.
+**JWT Authentication**: Stateless authentication with role-based guards for scalability and performance.
 
-**Repository Pattern**: Prisma ORM provides a clean data access layer.
+**Repository Pattern**: Prisma ORM provides a clean data access layer with type-safe queries.
 
-**API-First**: RESTful API design with Swagger documentation for easy integration.
+**API-First**: RESTful API design with Swagger documentation for easy integration and testing.
+
+**Type Safety**: Full TypeScript implementation ensures compile-time error detection.
 
 ### Frontend
 
-**App Router**: Next.js 13+ App Router for modern routing and layouts.
+**App Router**: Next.js 13+ App Router for modern routing, layouts, and server components.
 
-**Component Architecture**: Reusable components with consistent styling via MUI.
+**Component Architecture**: Reusable components with consistent styling via Material UI.
 
-**Context API**: Simple global state management for authentication.
+**Context API**: Simple global state management for authentication without external dependencies.
 
-**Form Validation**: Zod schemas ensure type-safe form validation.
+**Form Validation**: Zod schemas ensure type-safe form validation on both client and server.
 
-**Responsive Design**: Mobile-first approach with MUI breakpoints.
+**Responsive Design**: Mobile-first approach with MUI breakpoints for optimal user experience.
 
 ### Testing
 
-**Co-located Tests**: Tests live next to the code they test for easy maintenance.
+**Co-located Tests**: Tests live next to the code they test for easy maintenance and discovery.
 
-**Test Pyramid**: Focus on unit tests, with integration tests for critical flows.
+**Test Pyramid**: Focus on unit tests, with integration tests for critical flows and edge cases.
 
-**Real Database**: Integration tests use SQLite for realistic scenarios.
+**Real Database**: Integration tests use SQLite for realistic scenarios and data validation.
+
+**Test Coverage**: Comprehensive test coverage ensures reliability and prevents regressions.
 
 ### DevOps
 
-**Environment Variables**: Centralized configuration via .env files.
+**Environment Variables**: Centralized configuration via .env files for different environments.
 
-**Git Hygiene**: Clear commit messages with conventional format.
+**Docker**: Containerized setup ensures consistent development and deployment environments.
 
-## Default Credentials
+**Git Hygiene**: Clear commit messages with conventional format for better project history.
 
-After seeding the database, you can login with:
+## 🔑 Default Credentials
+
+After seeding the database, you can login with the following test accounts:
 
 **Admin User:**
 
-- Email: admin@example.com
-- Password: Admin123!
+- **Email**: admin@example.com
+- **Password**: Admin123!
+- **Role**: Administrator (full access)
 
 **Regular User:**
 
-- Email: user@example.com
-- Password: User123!
+- **Email**: user@example.com
+- **Password**: User123!
+- **Role**: User (limited access)
 
-## Environment Variables
+## ⚙️ Environment Variables
 
-See `env.example` for all required environment variables:
+See `env.example` for all required environment variables. Copy this file to create your local `.env` configuration.
 
 ### Backend (.env in backend/)
 
@@ -395,13 +448,17 @@ PORT=3001
 NODE_ENV="development"
 ```
 
+**Important**: Change `JWT_SECRET` to a strong, random string in production environments.
+
 ### Frontend (.env.local in frontend/)
 
 ```env
 NEXT_PUBLIC_API_URL="http://localhost:3001"
 ```
 
-## Deployment
+**Note**: Update `NEXT_PUBLIC_API_URL` to match your backend API URL in production.
+
+## 🚢 Deployment
 
 ### CI/CD Pipeline
 
@@ -410,10 +467,17 @@ The project includes a GitHub Actions CI/CD pipeline that:
 - Builds and validates both frontend and backend
 - Ensures code quality with linting and type checking
 - Provides automated deployment capabilities
+- Validates Docker builds before deployment
 
 ### Docker Deployment
 
-The application is containerized and ready for deployment
+The application is containerized and ready for deployment. Use `docker-compose` for easy orchestration:
+
+```bash
+docker-compose up -d
+```
+
+For production deployments, ensure all environment variables are properly configured and use secure secrets management.
 
 ## License
 
